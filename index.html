@@ -1,19 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-</head>
-<body>
-    <header>
-        <h2>Prakash Singh</h2>
-    </header>
-    <nav><a href="#skill">Skill's</a> <a href="#Experience">Experience</a> <a href="#contact">Contact</a> <a href="#Project">Porject</a></nav>
 
-    <div id="skill">skills</div>
-    <div id="Experience">experience</div>
-    <div id="contact">contact</div>
-    <div id="Project">project</div>
+    <title>Prakash Singh | Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #ffffff;
+            --accent: #38bdf8;
+            --secondary: #94a3b8;
+        }
+
+        .light {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --secondary: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: .3s;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, .9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+        }
+
+        #themeBtn {
+            cursor: pointer;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: var(--accent);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+        }
+
+        .hero span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 20px auto;
+            color: var(--secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 25px;
+            background: var(--accent);
+            color: black;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--accent);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill {
+            background: var(--card);
+            padding: 12px 20px;
+            border-radius: 50px;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project {
+            background: var(--card);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .project:hover {
+            transform: translateY(-10px);
+        }
+
+        .project img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .github-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .repo {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles-js"></div>
+
+    <nav>
+        <div class="logo">Prakash Singh</div>
+
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <!-- <li><a href="#github">GitHub</a></li> -->
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button id="themeBtn">🌙</button>
+    </nav>
+
+    <section class="hero">
+
+        <div data-aos="fade-up">
+
+            <h1>Hi, I'm <span>Prakash Singh</span></h1>
+
+            <h2><span class="typing"></span></h2>
+
+            <p>
+                Software Engineer with hands-on experience in Python,
+                JavaScript, MERN Stack, Linux Administration,
+                REST APIs and Automation.
+            </p>
+
+            <a href="#projects" class="btn">View Projects</a>
+
+            <a href="./prakash_singh_resume.pdf" download class="btn btn-outline">
+                Download Resume
+            </a>
+
+        </div>
+
+    </section>
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <p style="text-align:center;max-width:900px;margin:auto;">
+            Software Engineer with hands-on experience in Python,
+            JavaScript and Full Stack Development (MERN).
+            Strong knowledge of Data Structures, DBMS, REST APIs,
+            Linux systems and automation using Python and Bash.
+            Currently working as IT Support Engineer at Accel IT Services.
+        </p>
+
+    </section>
+
+    <section id="skills">
+
+        <h2 class="section-title">Skills</h2>
+
+        <div class="skills">
+
+            <div class="skill">Python</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React.js</div>
+            <div class="skill">Node.js</div>
+            <div class="skill">Express.js</div>
+            <div class="skill">MongoDB</div>
+            <div class="skill">MySQL</div>
+            <div class="skill">REST APIs</div>
+            <div class="skill">Git</div>
+            <div class="skill">Linux</div>
+            <div class="skill">Selenium</div>
+            <div class="skill">Postman</div>
+            <div class="skill">OOP</div>
+            <div class="skill">DBMS</div>
+            <div class="skill">Data Structures</div>
+
+        </div>
+
+    </section>
+
+    <section id="experience">
+
+        <h2 class="section-title">Experience</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item" data-aos="fade-right">
+                <h3>IT Support Engineer</h3>
+                <h4>Accel IT Services</h4>
+                <p>Nov 2025 - Present</p>
+                <ul>
+                    <li>Support Dell EMC Storage Systems</li>
+                    <li>Automated monitoring using Python & Bash</li>
+                    <li>Reduced manual effort by 40%</li>
+                    <li>Performed RCA and incident prevention</li>
+                    <li>Worked with Dell Support teams</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-left">
+                <h3>Website Developer</h3>
+                <h4>Apexstyle (Remote)</h4>
+                <p>Aug 2024 - Sep 2024</p>
+                <ul>
+                    <li>Developed React applications</li>
+                    <li>Built REST APIs</li>
+                    <li>Integrated frontend and backend</li>
+                    <li>Worked in Agile teams</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-right">
+                <h3>Lab Assistant</h3>
+                <h4>MATS University</h4>
+                <p>Feb 2024 - Jun 2024</p>
+                <ul>
+                    <li>Mentored students in HTML/CSS/JS</li>
+                    <li>Debugged coding issues</li>
+                    <li>Improved programming logic</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="projects">
+
+        <h2 class="section-title">Projects</h2>
+
+        <div class="projects">
+
+            <div class="project" data-aos="zoom-in">
+                <img src="./tchat.png">
+                <div class="project-content">
+                    <h3>TChat</h3>
+                    <p>Real-time chat application built using the MERN Stack with secure user authentication, instant messaging, and responsive UI. Implemented WebSocket-based communication for real-time message delivery, enabling seamless one-to-one conversations and an enhanced user experience across devices.</p>
+                    <a class="btn" href="https://tchat-app-34ti.onrender.com/login">Live Demo</a>
+                </div>
+            </div>
+
+            <div class="project" data-aos="zoom-in">
+                <img src="./dc.png">
+                <div class="project-content">
+                    <h3>DC Inventory</h3>
+                    <p> Enterprise Data Center Inventory Management System built to
+                        track servers, storage devices, RAID components, disks, BBUs,
+                        and SPS units. Features JWT authentication, asset mapping,
+                        server-to-storage relationships, inventory monitoring, and
+                        centralized infrastructure management </p>
+                         <a class="btn" href="https://dc-inventary.onrender.com/login">Live Demo</a>
+                </div>
+            </div>
+
+            <div class="project" data-aos="zoom-in">
+                <img src="./school.png">
+                <div class="project-content">
+                    <h3>School Management System</h3>
+                    <p> Web-based school management platform for managing students,
+            teachers, attendance, classes, and academic records.
+            Includes role-based authentication, student enrollment,
+            attendance tracking, and performance monitoring through
+            an intuitive dashboard.</p>
+             <a class="btn" href="https://darpan-public-school.onrender.com/login">Live Demo</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- <section id="github">
+
+<h2 class="section-title">GitHub Repositories</h2>
+
+<div id="repos" class="github-grid"></div>
+
+</section> -->
+
+    <section id="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <form id="contactForm">
+
+            <input type="text" placeholder="Name" required>
+
+            <input type="email" placeholder="Email" required>
+
+            <textarea rows="6" placeholder="Message"></textarea>
+
+            <button class="btn">Send Message</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+
+        <p>📧 singhprakash545@gmail.com</p>
+
+        <p>📞 +91 7000505020</p>
+
+        <p>
+            <a href="https://github.com/prakashsingh0">
+                GitHub
+            </a>
+        </p>
+
+        <img src="https://visitor-badge.laobi.icu/badge?page_id=prakashsingh0.portfolio">
+
+        <p>© 2026 Prakash Singh</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+
+        AOS.init();
+
+        new Typed(".typing", {
+            strings: [
+                "Software Engineer",
+                "MERN Stack Developer",
+                "Python Developer",
+                "Automation Engineer"
+            ],
+            typeSpeed: 70,
+            backSpeed: 40,
+            loop: true
+        });
+
+        document.getElementById("themeBtn")
+            .addEventListener("click", () => {
+                document.body.classList.toggle("light");
+            });
+
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80 },
+                color: { value: "#38bdf8" },
+                size: { value: 3 },
+                move: { speed: 2 }
+            }
+        });
+
+        fetch("https://api.github.com/users/prakashsingh0/repos")
+            .then(res => res.json())
+            .then(data => {
+
+                const repos = document.getElementById("repos");
+
+                data.slice(0, 6).forEach(repo => {
+
+                    repos.innerHTML += `
+<div class="repo">
+<h3>${repo.name}</h3>
+<p>${repo.description || "No description"}</p>
+<a href="${repo.html_url}" target="_blank">
+View Repository
+</a>
+</div>
+`;
+
+                });
+
+            });
+
+    </script>
+
 </body>
+
 </html>
