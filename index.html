@@ -437,6 +437,8 @@
 
             <input id="email" type="email" placeholder="Email" required>
 
+            <input id="phone" type="text" placeholder="Mobile no." required>
+
             <input id="subject" type="text" placeholder="Subject" required>
 
             <textarea id="message" rows="6" placeholder="Message" required></textarea>
@@ -476,6 +478,7 @@ document.getElementById("contactForm")
     const payload = {
         name: document.getElementById("name").value,
         email: document.getElementById("email").value,
+        phone:document.getElementById("phone").value,
         subject: document.getElementById("subject").value,
         message: document.getElementById("message").value
     };
