@@ -764,7 +764,7 @@
 
         let userId = null;
 
-
+ const url_DATA = `https://portfolio-backend-beta-tawny.vercel.app`
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
 
@@ -777,9 +777,9 @@
             };
 
             try {
-
+           
                 const response = await fetch(
-                    "http://localhost:5000/api/v1/users/contact",
+                    `${url_DATA}/api/v1/users/contact`,
                     {
                         method: "POST",
                         headers: {
@@ -840,7 +840,7 @@
                 try {
 
                     const response = await fetch(
-                        `http://localhost:5000/api/v1/users/verify/${userId}`,
+                        `${url_DATA}/api/v1/users/verify/${userId}`,
                         {
                             method: "PUT",
                             headers: {
